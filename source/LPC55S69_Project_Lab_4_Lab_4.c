@@ -18,6 +18,19 @@
 /* TODO: insert other include files here. */
 
 /* TODO: insert other definitions and declarations here. */
+void ButtonInt(pint_pin_int_t pintr,pint_status_t *pmatch_status){
+	static int presscount = 0;
+	presscount++;
+
+	printf("This button has been pressed %d times.\r\n", presscount);
+
+	if (presscount >= 10)
+	{
+		//toggle LED after 10 presses
+		GPIO_PortToggle(GPIO, BOARD_LED_BLUE_GPIO_PORT, 1u <<
+		BOARD_LED_BLUE_GPIO_PIN);
+	}
+}
 
 /*
  * @brief   Application entry point.
